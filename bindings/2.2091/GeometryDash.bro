@@ -618,13 +618,13 @@ class AdToolbox {
     static void enableBanner() = imac 0x99d00, m1 0x89f78;
     static void enableBannerNoRefresh() = imac 0x99cf0, m1 0x89f74;
     static bool hasCachedInterstitial() = imac 0x99d40, m1 0x89f88;
-    static bool hasCachedRewardedVideo() = imac 0x99d70, m1 0x89f98;
+    static bool hasCachedRewardedVideo() = imac 0x99d70, m1 0x89f98, ios 0x39560c;
     static bool isShowingAd() = imac 0x99d90, m1 0x89fa4;
     static void queueRefreshBanner() = imac 0x99ce0, m1 0x89f70;
     static void setupAds() = win inline, imac 0x99cd0, m1 0x89f6c, ios 0x395604;
     static void showDebug() = imac 0x99d80, m1 0x89fa0;
     static void showInterstitial() = imac 0x99d20, m1 0x89f80;
-    static void showRewardedVideo() = imac 0x99d50, m1 0x89f90;
+    static void showRewardedVideo() = imac 0x99d50, m1 0x89f90, ios 0x395608;
 }
 
 [[link(android)]]
@@ -3466,8 +3466,8 @@ class CurrencyRewardLayer : cocos2d::CCLayer {
 
     virtual void update(float dt) = win 0x13c9e0, imac 0x88bdf0, m1 0x780568, ios 0x3beca0;
 
-    void createObjects(CurrencySpriteType type, int count, cocos2d::CCPoint position, float time) = win inline, imac 0x88aff0, m1 0x77f894;
-    void createObjectsFull(CurrencySpriteType type, int count, cocos2d::CCSprite* sprite, cocos2d::CCPoint position, float time) = win 0x13bc80, imac 0x88b090, m1 0x77f958;
+    void createObjects(CurrencySpriteType type, int count, cocos2d::CCPoint position, float time) = win inline, imac 0x88aff0, m1 0x77f894, ios 0x3be0e4;
+    void createObjectsFull(CurrencySpriteType type, int count, cocos2d::CCSprite* sprite, cocos2d::CCPoint position, float time) = win 0x13bc80, imac 0x88b090, m1 0x77f958, ios 0x3be1a8;
     void createUnlockObject(cocos2d::CCSprite* sprite, cocos2d::CCPoint position, float time) = win inline, imac 0x88b040, m1 0x77f8fc, ios 0x3be14c;
     void incrementCount(int count) = win inline;
     void incrementDiamondsCount(int count) = win inline;
@@ -3475,7 +3475,7 @@ class CurrencyRewardLayer : cocos2d::CCLayer {
     void incrementSpecialCount1(int count) = win inline;
     void incrementSpecialCount2(int count) = win inline;
     void incrementStarsCount(int count) = win inline;
-    bool init(int orbs, int stars, int moons, int diamonds, CurrencySpriteType demonKey, int keyCount, CurrencySpriteType shardType, int shardsCount, cocos2d::CCPoint position, CurrencyRewardType rewardType, float yOffset, float time) = win 0x139e00, imac 0x888ec0, m1 0x77d7ec;
+    bool init(int orbs, int stars, int moons, int diamonds, CurrencySpriteType demonKey, int keyCount, CurrencySpriteType shardType, int shardsCount, cocos2d::CCPoint position, CurrencyRewardType rewardType, float yOffset, float time) = win 0x139e00, imac 0x888ec0, m1 0x77d7ec, ios 0x3bc4ec;
     void pulseSprite(cocos2d::CCSprite* sprite) = win 0x13d380, imac 0x88ce20, m1 0x781398;
 
     CurrencyRewardDelegate* m_delegate;
@@ -3646,7 +3646,7 @@ class CustomListView : BoomListView {
 
     static CustomListView* create(cocos2d::CCArray* entries, BoomListType type, float height, float width) = inline;
     static CustomListView* create(cocos2d::CCArray* entries, TableViewCellDelegate* delegate, float height, float width, int page, BoomListType type, float y) = win 0x144910, imac 0x225cd0, m1 0x1d3228, ios 0x125430;
-    static float getCellHeight(BoomListType type) = win 0x145920, imac 0x227220, m1 0x1d3ed0;
+    static float getCellHeight(BoomListType type) = win 0x145920, imac 0x227220, m1 0x1d3ed0, ios 0x125e38;
 
     virtual void setupList(float yOffset) = win 0x146240, imac 0x235260, m1 0x1e1700, ios 0x131dc0;
     virtual TableViewCell* getListCell(char const* identifier) = win 0x144a40, imac 0x225e10, m1 0x1d3338, ios 0x125540;
@@ -4639,11 +4639,11 @@ class EditButtonBar : cocos2d::CCNode {
     int getPage() = win inline, imac 0x6b4cb0, m1 0x5ce494, ios 0x4a39d0;
     void goToPage(int page) = win 0x177aa0, imac 0x6b4cd0, m1 0x5ce4a0, ios 0x4a39dc;
     bool init(cocos2d::CCArray* objects, cocos2d::CCPoint position, int tab, bool hasCreateItems, int columns, int rows) = win inline, imac 0x6b4040, m1 0x5cd904, ios 0x4a2ed4;
-    void loadFromItems(cocos2d::CCArray* objects, int rows, int columns, bool keepPage) = win 0x177060, imac 0x6b40f0, m1 0x5cd9b0, ios 0x4a2f80;
+    void loadFromItems(cocos2d::CCArray* objects, int columns, int rows, bool keepPage) = win 0x177060, imac 0x6b40f0, m1 0x5cd9b0, ios 0x4a2f80;
     void onDotClicked(cocos2d::CCObject* sender) = win 0x177b90, imac 0x6b4ac0, m1 0x5ce260, ios 0x4a37d4;
     void onLeft(cocos2d::CCObject* sender) = win 0x177b50, imac 0x6b49d0, m1 0x5ce19c, ios 0x4a374c;
     void onRight(cocos2d::CCObject* sender) = win 0x177b10, imac 0x6b4a50, m1 0x5ce204, ios 0x4a3790;
-    void reloadItems(int rowCount, int columnCount) = win inline, imac 0x6b48c0, m1 0x5ce0a0, ios 0x4a3650;
+    void reloadItems(int columnCount, int rowCount) = win inline, imac 0x6b48c0, m1 0x5ce0a0, ios 0x4a3650;
     void updateDotState() = win 0x177c40, imac 0x6b4b70, m1 0x5ce310, ios 0x4a3864;
 
     cocos2d::CCPoint m_position;
@@ -6233,26 +6233,26 @@ class EndLevelLayer : GJDropDownLayer {
 
     void coinEnterFinished(cocos2d::CCPoint position) = win 0x2071c0, imac 0x4bc5a0, m1 0x4207bc, ios 0x3950b8;
     void coinEnterFinishedO(cocos2d::CCObject* sender) = win 0x207180, imac 0x4bc560, m1 0x420770, ios 0x39506c;
-    void currencyEnterFinished() = win 0x207830, imac 0x4bc790, m1 0x4209dc;
-    void diamondEnterFinished() = win 0x207ce0, imac 0x4bc890, m1 0x420ad0;
-    std::string getCoinString() = win 0x205c80, imac 0x4bab60, m1 0x41edc0;
-    const char* getEndText() = win 0x208110, imac 0x4bad90, m1 0x41f008;
-    void goEdit() = win 0x206640, imac 0x4bc130, m1 0x420388;
+    void currencyEnterFinished() = win 0x207830, imac 0x4bc790, m1 0x4209dc, ios 0x3952c0;
+    void diamondEnterFinished() = win 0x207ce0, imac 0x4bc890, m1 0x420ad0, ios 0x3953b0;
+    std::string getCoinString() = win 0x205c80, imac 0x4bab60, m1 0x41edc0, ios 0x39385c;
+    const char* getEndText() = win 0x208110, imac 0x4bad90, m1 0x41f008, ios 0x393a24;
+    void goEdit() = win 0x206640, imac 0x4bc130, m1 0x420388, ios 0x394ce0;
     bool init(PlayLayer* playLayer) = win inline, imac 0x4b8bb0, m1 0x41d1c4, ios inline;
-    void onDeathTracker(cocos2d::CCObject* sender) = win 0x205c40;
+    void onDeathTracker(cocos2d::CCObject* sender) = win 0x205c40, imac 0x4bb290, m1 0x41f578, ios 0x393f48;
     void onEdit(cocos2d::CCObject* sender) = win 0x206540, imac 0x4bb030, m1 0x41f304, ios 0x393ce0;
     void onEveryplay(cocos2d::CCObject* sender) = win inline, imac 0x4bc120, m1 0x420384, ios inline;
     void onHideLayer(cocos2d::CCObject* sender) = win 0x206710, imac 0x4bb2d0, m1 0x41f5ac, ios 0x393f7c;
-    void onLevelLeaderboard(cocos2d::CCObject* sender) = win 0x2059c0, imac 0x4bb220, m1 0x41f50c;
+    void onLevelLeaderboard(cocos2d::CCObject* sender) = win 0x2059c0, imac 0x4bb220, m1 0x41f50c, ios 0x393edc;
     void onMenu(cocos2d::CCObject* sender) = win 0x2063c0, imac 0x4baf40, m1 0x41f200, ios 0x393bf4;
     void onReplay(cocos2d::CCObject* sender) = win 0x2061b0, imac 0x4bae40, m1 0x41f0ec, ios 0x393ae8;
     void onRestartCheckpoint(cocos2d::CCObject* sender) = win 0x206800, imac 0x4bb0c0, m1 0x41f398, ios 0x393d70;
     void playCoinEffect(float duration) = win 0x206f30, imac 0x4bb8b0, m1 0x41fb80, ios 0x394500;
-    void playCurrencyEffect(float duration) = win 0x2074a0, imac 0x4bba50, m1 0x41fd10;
-    void playDiamondEffect(float duration) = win 0x207950, imac 0x4bbdb0, m1 0x420048;
-    void playEndEffect() = win 0x207e00, imac 0x4bc350, m1 0x420554;
-    void playStarEffect(float duration) = win 0x206a40, imac 0x4bb550, m1 0x41f828;
-    void starEnterFinished() = win 0x206de0, imac 0x4bc220, m1 0x420438;
+    void playCurrencyEffect(float duration) = win 0x2074a0, imac 0x4bba50, m1 0x41fd10, ios 0x394684;
+    void playDiamondEffect(float duration) = win 0x207950, imac 0x4bbdb0, m1 0x420048, ios 0x3949b0;
+    void playEndEffect() = win 0x207e00, imac 0x4bc350, m1 0x420554, ios 0x394e80;
+    void playStarEffect(float duration) = win 0x206a40, imac 0x4bb550, m1 0x41f828, ios 0x3941b8;
+    void starEnterFinished() = win 0x206de0, imac 0x4bc220, m1 0x420438, ios 0x394d68;
     void tryShowBanner(float dt) = imac 0x4bb390, m1 0x41f668;
 
     PlayLayer* m_playLayer;
@@ -7530,7 +7530,7 @@ class GameLevelManager : cocos2d::CCNode {
     cocos2d::CCDictionary* getAllUsedSongIDs() = win inline, imac 0x5825c0, m1 0x4d4288, ios 0xcdf34;
     std::string getBasePostString() = win 0x2264e0, imac 0x551c70, m1 0x4a7134, ios 0xb277c;
     bool getBoolForKey(char const* key) = win inline, imac 0x5824d0, m1 0x4d4180, ios 0xcde60;
-    std::string getCommentKey(int ID, int page, int mode, CommentKeyType keytype) = win inline, imac 0x56a4a0, m1 0x4bd38c;
+    std::string getCommentKey(int ID, int page, int mode, CommentKeyType keytype) = win inline, imac 0x56a4a0, m1 0x4bd38c, ios 0xc0188;
     int getCompletedDailyLevels() = win 0x2202d0, imac 0x548a20, m1 0x49eb48, ios 0xac9d0;
     int getCompletedEventLevels(int minStars, int maxStars) = win 0x2204e0, imac 0x548c20, m1 0x49ed14, ios 0xacb38;
     int getCompletedGauntletDemons() = win inline, imac 0x548e30, m1 0x49eef4, ios 0xaccac;
@@ -7551,7 +7551,7 @@ class GameLevelManager : cocos2d::CCNode {
     const char* getDiffKey(int diff) = win inline, ios inline;
     bool getDiffVal(int diff) = win inline;
     void getEditorSoundConfigs(GJSearchObject*) = win 0x22e9d0, ios 0xb7de8;
-    std::string getFolderName(int id, bool local) = win 0x224660, imac 0x54ec70, m1 0x4a483c;
+    std::string getFolderName(int id, bool local) = win 0x224660, imac 0x54ec70, m1 0x4a483c, ios 0xb08cc;
     void getFollowing() = win 0x251210, imac 0x5765f0, m1 0x4c8c0c;
     const char* getFriendRequestKey(bool, int, std::string const&, bool) = win inline;
     void getFriendRequests(bool, int, int, std::string const&, bool) = win 0x254070, imac 0x579ba0, m1 0x4cbe10;
@@ -7572,11 +7572,11 @@ class GameLevelManager : cocos2d::CCNode {
     std::string getLengthStr(bool isTiny, bool isShort, bool isMedium, bool isLong, bool isXL, bool isPlat) = win 0x22a660, imac 0x557890, m1 0x4ac1c0;
     const char* getLenKey(int len) = win inline, ios inline;
     bool getLenVal(int len) = win inline;
-    void getLevelComments(int ID, int page, int total, int mode, CommentKeyType keytype) = win 0x23c2f0, imac 0x569f80, m1 0x4bcec8;
+    void getLevelComments(int ID, int page, int total, int mode, CommentKeyType keytype) = win 0x23c2f0, imac 0x569f80, m1 0x4bcec8, ios 0xbfdec;
     void getLevelControls(int) = win 0x259cb0;
     const char* getLevelDownloadKey(int levelID, bool isGauntlet, int dailyID) = win inline, imac 0x55e560, m1 0x4b27a0, ios inline;
     const char* getLevelKey(int levelID) = win inline, imac 0x53e030, m1 0x4950d4, ios inline;
-    void getLevelLeaderboard(GJGameLevel* level, LevelLeaderboardType type, LevelLeaderboardMode mode) = win 0x238790, imac 0x5659e0, m1 0x4b8ee4;
+    void getLevelLeaderboard(GJGameLevel* level, LevelLeaderboardType type, LevelLeaderboardMode mode) = win 0x238790, imac 0x5659e0, m1 0x4b8ee4, ios 0xbd74c;
     const char* getLevelLeaderboardKey(int levelID, LevelLeaderboardType type, LevelLeaderboardMode mode) = win inline, imac 0x566b40, m1 0x4b9cec, ios inline;
     const char* getLevelListKey(int listID) = win inline, imac 0x53f7c0, m1 0x49669c, ios inline;
     void getLevelLists(GJSearchObject* object) = win 0x22db00, imac 0x55b030, m1 0x4af484, ios 0xb7618;
@@ -7628,7 +7628,7 @@ class GameLevelManager : cocos2d::CCNode {
     TodoReturn getThreadPastMembers(int);
     cocos2d::CCArray* getThreadPendingInvites(int) = win 0x24e480;
     bool getThreads(int, std::string const&, int, std::string const&) = win 0x24a250, imac 0x572960, m1 0x4c53d0;
-    int getTimeLeft(char const* key, float length) = win 0x221e90, imac 0x54a950, m1 0x4a08c0;
+    int getTimeLeft(char const* key, float length) = win 0x221e90, imac 0x54a950, m1 0x4a08c0, ios 0xadd00;
     void getTopArtists(int page, int total) = win 0x239730, imac 0x566bd0, m1 0x4b9db4;
     const char* getTopArtistsKey(int page) = win inline, imac 0x566fa0, m1 0x4ba15c;
     const char* getUploadMessageKey(int accountID) = win inline, imac 0x569090, m1 0x4bc080, ios inline;
@@ -7652,9 +7652,9 @@ class GameLevelManager : cocos2d::CCNode {
     bool hasRatedDemon(int id) = win 0x2348a0;
     bool hasRatedLevelStars(int id) = win 0x2347c0;
     bool hasReportedLevel(int id);
-    void invalidateMessages(bool sent, bool reload) = win 0x23c1a0;
-    void invalidateRequests(bool sent, bool reload) = win 0x2586c0;
-    void invalidateUserList(UserListType type, bool reload) = win inline, imac 0x576120, m1 0x4c870c;
+    void invalidateMessages(bool sent, bool reload) = win 0x23c1a0, imac 0x569bf0, m1 0x4bcb80, ios 0xbfb94;
+    void invalidateRequests(bool sent, bool reload) = win 0x2586c0, imac 0x57ac30, m1 0x4ccd60, ios 0xca084;
+    void invalidateUserList(UserListType type, bool reload) = win inline, imac 0x576120, m1 0x4c870c, ios 0xc7534;
     bool isDeathDataFetched(int);
     bool isDLActive(char const* tag) = win 0x2219d0, imac 0x54a6a0, m1 0x4a05d0, ios 0xadbac;
     bool isFollowingUser(int id) = win 0x224320, imac 0x54e5f0, m1 0x4a41a4, ios 0xb06f4;
@@ -7669,7 +7669,7 @@ class GameLevelManager : cocos2d::CCNode {
     int likeFromLikeKey(char const* key) = win inline;
     void likeItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25a9b0, imac 0x57e6f0, m1 0x4d0554, ios 0xcbe3c;
     void limitSavedLevels() = win 0x222220, imac 0x54b5a0, m1 0x4a140c, ios 0xae3a4;
-    void makeTimeStamp(char const* key) = win 0x221c30, imac 0x54a1a0, m1 0x4a0050;
+    void makeTimeStamp(char const* key) = win 0x221c30, imac 0x54a1a0, m1 0x4a0050, ios 0xad8cc;
     void markGauntletsSeen() = imac 0x55dee0, m1 0x4b21d4;
     void markItemAsLiked(LikeItemType type, int id, bool liked, int parentID) = imac 0x57f110, m1 0x4d0e28;
     void markLevelAsDownloaded(int id) = win 0x233950;
@@ -7817,17 +7817,17 @@ class GameLevelManager : cocos2d::CCNode {
     void resetAccountComments(int accountID) = win inline, imac 0x56ba50, m1 0x4be920;
     void resetAllTimers() = win inline, imac 0x54ac60, m1 0x4a0c00, ios inline;
     void resetCommentTimersForAccountID(int id) = win 0x2400e0, imac 0x56da50, m1 0x4c0770;
-    void resetCommentTimersForLevelID(int id, CommentKeyType type) = win 0x23ff00, imac 0x56d430, m1 0x4c02b0;
+    void resetCommentTimersForLevelID(int id, CommentKeyType type) = win 0x23ff00, imac 0x56d430, m1 0x4c02b0, ios 0xc1f7c;
     void resetDailyLevelState(GJTimedLevelType type) = win inline, imac 0x580f50, m1 0x4d2bf0;
     void resetGauntlets() = win inline, imac 0x55e540, m1 0x4b2798;
-    void resetStoredUserInfo(int id) = win inline, imac 0x567d40, m1 0x4bae88;
-    void resetStoredUserList(UserListType type) = win 0x257e70;
+    void resetStoredUserInfo(int id) = win inline, imac 0x567d40, m1 0x4bae88, ios 0xbed90;
+    void resetStoredUserList(UserListType type) = win 0x257e70, imac 0x5764c0, m1 0x4c8ab0, ios 0xc7830;
     void resetTimerForKey(char const* key) = win 0x2220c0, imac 0x54ab80, m1 0x4a0b08, ios 0xade4c;
     void restoreItems() = imac 0x581030, m1 0x4d2cdc;
     GJRewardItem* rewardItemFromResponse(std::string const&, int&) = win 0x25c620;
     std::string rewardSessionToken() = win 0x25fa30;
     void saveFetchedLevelLists(cocos2d::CCArray* lists) = win inline, imac 0x5437e0, m1 0x49a11c, ios inline;
-    void saveFetchedLevels(cocos2d::CCArray* levels) = win 0x21e400, imac 0x542be0, m1 0x4995dc;
+    void saveFetchedLevels(cocos2d::CCArray* levels) = win 0x21e400, imac 0x542be0, m1 0x4995dc, ios 0xa9110;
     void saveFetchedMapPacks(cocos2d::CCArray* packs) = win inline;
     void saveGauntlet(GJMapPack* gauntlet) = win inline;
     void saveLevel(GJGameLevel* level) = win 0x2209a0, imac 0x549300, m1 0x49f418, ios 0xacfe0;
@@ -7885,7 +7885,7 @@ class GameLevelManager : cocos2d::CCNode {
     void updateUsernames() = win inline, imac 0x54e4e0, m1 0x4a40d4;
     void updateUserScore() = win 0x236270, imac 0x5634a0, m1 0x4b6e44, ios 0xbbf84;
     void uploadAccountComment(std::string content) = win inline, imac 0x56d290, m1 0x4c00b4;
-    void uploadComment(std::string content, CommentType type, int levelID, int percent) = win 0x23e350, imac 0x56c2c0, m1 0x4bf204;
+    void uploadComment(std::string content, CommentType type, int levelID, int percent) = win 0x23e350, imac 0x56c2c0, m1 0x4bf204, ios 0xc150c;
     void uploadDeathData() = win 0x2266f0, imac 0x551eb0, m1 0x4a7370;
     void uploadEditorSoundComment(int, std::string);
     void uploadEditorSoundConfig(std::string const&, std::string const&, std::string const&, int, int, int, int, std::string const&) = win 0x22e380;
@@ -7903,7 +7903,7 @@ class GameLevelManager : cocos2d::CCNode {
     bool verifyContainerOnlyHasLevels(cocos2d::CCDictionary* dict) = win 0x224e80, imac 0x54f750, m1 0x4a5210;
     void verifyLevelState(GJGameLevel* level) = win inline, imac 0x540760, m1 0x4975f4;
     void writePlatformerSaveJournal(GJGameLevel* level) = win 0x223320, imac 0x54c550, m1 0x4a2294;
-    std::string writeSpecialFilters(GJSearchObject* object) = win 0x22a8b0, imac 0x558000, m1 0x4ac8a0;
+    std::string writeSpecialFilters(GJSearchObject* object) = win 0x22a8b0, imac 0x558000, m1 0x4ac8a0, ios 0xb58cc;
     void adminQueueMute(int, std::string const&);
     void adminQueueUnmute(int, std::string const&);
     void onAdminQueueMuteCompleted(std::string, std::string) = win 0x249310, imac 0x538090, m1 0x48fa88, ios 0xa2b58;
@@ -8300,7 +8300,7 @@ class GameManager : GManager {
     void removeIconDelegate(int requestID) = win inline, imac 0x36bf70, m1 0x2f9240;
     int reorderKey(int index, bool up) = win 0x27f1f0, imac 0x36dfe0, m1 0x2fb444;
     void reportAchievementWithID(char const* key, int percent, bool dontNotify) = win 0x2790e0, imac 0x3631d0, m1 0x2f1c34, ios 0x3b0a00;
-    void reportPercentageForLevel(int levelID, int percentage, bool isPlatformer) = win 0x278580, imac 0x362770, m1 0x2f12ac;
+    void reportPercentageForLevel(int levelID, int percentage, bool isPlatformer) = win 0x278580, imac 0x362770, m1 0x2f12ac, ios 0x3b05e4;
     void resetAchievement(std::string key) = win 0x278300, imac 0x362600, m1 0x2f110c, ios 0x3b04d8;
     void resetAdTimer() = win inline, imac 0x3693f0, m1 0x2f6a18, ios inline;
     void resetAllIcons() = win 0x27f630, imac 0x36e490, m1 0x2fb8bc;
@@ -8676,7 +8676,7 @@ class GameObject : CCSpritePlus {
     void addToOpacityGroup(int group) = win inline, imac 0x68ff60, m1 0x5b0170;
     void addToTempOffset(double offsetX, double offsetY) = win inline, imac 0x68d2a0, m1 0x5ad3e8, ios 0x2f8220;
     void assignUniqueID() = win inline, imac 0x673970, m1 0x5a6c20, ios 0x2f1f0c;
-    bool belongsToGroup(int group) = win inline, imac 0x68fd70, m1 0x5aff9c;
+    bool belongsToGroup(int group) = win inline, imac 0x68fd70, m1 0x5aff9c, ios 0x2fa758;
     void calculateOrientedBox() = win inline, imac 0x69b260, m1 0x5b9330;
     bool canChangeCustomColor() = win inline, imac 0x69b750, m1 0x5b97fc;
     bool canChangeMainColor() = win inline, imac 0x69b780, m1 0x5b9830;
@@ -9300,7 +9300,7 @@ class GameStatsManager : cocos2d::CCNode {
     std::string getNextVideoAdReward() = imac 0x3e1f0, m1 0x37df4;
     std::string getNotificationRewardKey(int id) = win 0x2eea50, imac 0x3ee10, m1 0x38a20;
     std::string getPathRewardKey(int id) = win 0x2ee970, imac 0x31fe0, m1 0x2bc4c;
-    GJChallengeItem* getQueuedChallenge(int id) = win 0x2e5910, imac 0x38fa0, m1 0x32dd8;
+    GJChallengeItem* getQueuedChallenge(int id) = win 0x2e5910, imac 0x38fa0, m1 0x32dd8, ios 0x3d1e18;
     GJRewardItem* getRewardForSecretChest(int id) = win inline, imac 0x52d20, m1 0x4cd6c, ios inline;
     GJRewardItem* getRewardForSpecialChest(std::string key) = win inline, imac 0x3e4f0, m1 0x380e4, ios inline;
     GJRewardItem* getRewardItem(GJRewardType type) = win inline, imac 0x37db0, m1 0x31afc;
@@ -9340,7 +9340,7 @@ class GameStatsManager : cocos2d::CCNode {
     void incrementStat(char const* key, int amount) = win 0x2da460, imac 0x2c660, m1 0x26974, ios 0x3ca194;
     bool isDailyRecall(int) = win 0x2e7080, imac 0x36fd0, m1 0x30cac, ios 0x3d0b78;
     bool isGauntletChestUnlocked(int id) = win inline, imac 0x3d280, m1 0x36d9c, ios 0x3d44a0;
-    bool isGauntletUnlocked(int id) = win inline, imac 0x3e780, m1 0x383bc;
+    bool isGauntletUnlocked(int id) = win inline, imac 0x3e780, m1 0x383bc, ios 0x3d4ec4;
     bool isItemEnabled(UnlockType type, int id) = win inline, imac 0x3d8e0, m1 0x37494, ios 0x3d4738;
     bool isItemUnlocked(UnlockType type, int id) = win 0x2e9470, imac 0x30ff0, m1 0x2aaa8, ios 0x3cdb40;
     bool isPathChestUnlocked(int path) = win inline, imac 0x3e870, m1 0x384bc;
@@ -9512,7 +9512,7 @@ class GameToolbox {
     static cocos2d::CCPoint getRelativeOffset(GameObject* object, cocos2d::CCPoint offset) = win 0x6e8b0, imac 0x4eb800, m1 0x449a94, ios 0x49914;
     static std::string getResponse(cocos2d::extension::CCHttpResponse* response) = win 0x6cb00, imac 0x4e98f0, m1 0x447d88, ios 0x48138;
     static TodoReturn getSaveDirectory();
-    static std::string getTimeString(int seconds, bool noSeconds) = win 0x6ff30, imac 0x4eded0, m1 0x44c0ac;
+    static std::string getTimeString(int seconds, bool noSeconds) = win 0x6ff30, imac 0x4eded0, m1 0x44c0ac, ios 0x4afb4;
     static int highestChildZ(cocos2d::CCNode*) = win 0x6da80;
     static cocos2d::ccHSVValue hsvFromString(std::string const& str, char const* delim) = win 0x6f700, imac 0x4ec910, m1 0x44aaf0; // on windows, 2nd param is ignored and assumed to be "a"
     static std::string intToShortString(int, bool) = win 0x73ff0, imac 0x4f53d0, m1 0x452700, ios 0x4eb84;
@@ -9605,7 +9605,7 @@ class GauntletNode : cocos2d::CCNode {
 
     void generateNode() = win 0x301280, imac 0x5a1490, m1 0x4f0574, ios 0x2568bc;
     bool init(GJMapPack* gauntlet) = win inline, imac 0x5a1440, m1 0x4f0520, ios 0x256868;
-    void onClaimReward() = win 0x302ef0, imac 0x5a05e0, m1 0x4ef5e0;
+    void onClaimReward() = win 0x302ef0, imac 0x5a05e0, m1 0x4ef5e0, ios 0x255b44;
     void onUnlock() = win inline, imac 0x5a0a80, m1 0x4efae4, ios 0x255f54;
     void showUnlockAnimation() = win inline, imac 0x5a0be0, m1 0x4efc50, ios 0x2560bc;
 
@@ -11118,7 +11118,7 @@ class GJEffectManager : cocos2d::CCNode {
     cocos2d::ccColor3B colorForIndex(int index) = win inline, imac 0x2c8d40, m1 0x267f28, ios inline;
     cocos2d::ccColor3B colorForPulseEffect(cocos2d::ccColor3B const& color, PulseEffectAction* action) = win 0x36bfb0, imac 0x2c9e70, m1 0x268e84, ios 0xfe5c;
     void controlActionsForControlID(int id, GJActionCommand command) = win 0x368280, imac 0x2cd150, m1 0x26b830;
-    void controlActionsForTrigger(EffectGameObject* object, GJActionCommand command) = win 0x368bc0, imac 0x2ce0d0, m1 0x26c488;
+    void controlActionsForTrigger(EffectGameObject* object, GJActionCommand command) = win 0x368bc0, imac 0x2ce0d0, m1 0x26c488, ios 0x1237c;
     int countForItem(int id) = win 0x36cb70, imac 0x2d4b60, m1 0x271a48;
     void createFollowCommand(float xMod, float yMod, float duration, int targetID, int centerID, int uniqueID, int controlID) = win 0x366da0, imac 0x2cb760, m1 0x26a45c;
     GroupCommandObject2* createKeyframeCommand(int targetID, cocos2d::CCArray* group, GameObject* object, int uniqueID, int controlID, bool temporary, float posXMod, float posYMod, float rotMod, float scaleXMod, float scaleYMod, float timeMod, std::vector<int> const& remapKeys) = win 0x366fd0, imac 0x2cba20, m1 0x26a6fc;
@@ -12106,7 +12106,7 @@ class GJLevelList : cocos2d::CCNode {
     void removeLevelFromList(int id) = win inline, imac 0x58f5c0, m1 0x4df868;
     void reorderLevel(int levelID, int newPosition) = win 0x272d00, imac 0x58f6d0, m1 0x4df9e8;
     void reorderLevelStep(int id, bool up) = win inline, imac 0x58f790, m1 0x4dfb38;
-    void showListInfo() = win 0x2735e0, imac 0x58f900, m1 0x4dfd74;
+    void showListInfo() = win 0x2735e0, imac 0x58f900, m1 0x4dfd74, ios 0xd6cec;
     int totalLevels() = win inline, imac 0x58f890, m1 0x4dfd00, ios 0xd6c88;
     void updateLevelsString() = win 0x273430, imac 0x58f350, m1 0x4df678, ios 0xd6924;
 
@@ -12633,7 +12633,7 @@ class GJPathsLayer : FLAlertLayer, FLAlertLayerProtocol {
     virtual ~GJPathsLayer() = win 0x3921c0, imac 0x2e8c80, m1 0x27f174, ios 0x45ebcc;
 
     static GJPathsLayer* create() = win 0x392820, imac 0x2e8d00, m1 0x27f1ac, ios 0x45ec04;
-    static std::string nameForPath(int path) = win 0x3925b0, imac 0x2e8b20, m1 0x27ef9c;
+    static std::string nameForPath(int path) = win 0x3925b0, imac 0x2e8b20, m1 0x27ef9c, ios 0x45eb9c;
 
     virtual bool init() = win 0x392930, imac 0x2e8f00, m1 0x27f320, ios 0x45ecc4;
     virtual void onExit() = win 0x392e70, imac 0x2e9620, m1 0x27fa40, ios 0x45f33c;
@@ -13045,7 +13045,7 @@ class GJSearchObject : cocos2d::CCNode {
     static GJSearchObject* create(SearchType searchType) = win 0x26fc30, imac 0x58d7a0, m1 0x4dde64, ios 0xd5574;
     static GJSearchObject* create(SearchType searchType, std::string searchQuery) = win 0x26fd10, imac 0x58d810, m1 0x4dded0, ios 0xd5684;
     static GJSearchObject* create(SearchType searchType, std::string searchQuery, std::string difficulty, std::string length, int page, bool star, bool uncompleted, bool featured, int songID, bool original, bool twoPlayer, bool customSong, bool songFilter, bool noStar, bool coins, bool epic, bool legendary, bool mythic, bool onlyCompleted, int demonFilter, int folder, int searchMode) = win 0x26fe40, imac 0x58d470, m1 0x4ddbbc, ios 0xd5328;
-    static GJSearchObject* createFromKey(char const* key) = win 0x26f4f0, imac 0x54ad30, m1 0x4a0c94;
+    static GJSearchObject* createFromKey(char const* key) = win 0x26f4f0, imac 0x54ad30, m1 0x4a0c94, ios 0xadf3c;
     static char const* getSearchKey(SearchType searchType, std::string searchQuery, std::string difficulty, std::string length, int page, bool star, bool uncompleted, bool featured, int songID, bool original, bool twoPlayer, bool customSong, bool songFilter, bool noStar, bool coins, bool epic, bool legendary, bool mythic, bool onlyCompleted, int demonFilter, int folder, int searchMode) = win 0x270440, imac 0x58da50, m1 0x4de0f8, ios 0xd58f0;
 
     char const* getKey() = win 0x270180, imac 0x5591a0, m1 0x4ad7ec, ios 0xb64f0;
@@ -13436,7 +13436,7 @@ class GJSmartTemplate : cocos2d::CCObject {
 class GJSongBrowser : GJDropDownLayer, FLAlertLayerProtocol, TableViewCellDelegate {
     virtual ~GJSongBrowser() = win 0x3bd650, ios 0x302d34, imac 0x6d5860, m1 0x5ec4a8;
 
-    static GJSongBrowser* create() = win 0x3bd730, imac 0x6d5740, m1 0x5ec3ac;
+    static GJSongBrowser* create() = win 0x3bd730, imac 0x6d5740, m1 0x5ec3ac, ios 0x302c44;
 
     virtual bool init() = win 0x3bd880, imac 0x6d5b50, m1 0x5ec698, ios 0x302d6c;
     virtual void customSetup() = win 0x3bd980, imac 0x6d5da0, m1 0x5ec8d0, ios 0x302ee0;
@@ -15440,7 +15440,7 @@ class LevelEditorLayer : GJBaseGameLayer, LevelSettingsDelegate {
     void sortBatchnodeChildren(float unused) = win inline, imac 0xbd550, m1 0xa9500;
     void spawnGroupPreview(int groupID, float xPos, float delay, float currentTime, float playTime, float boundTime, bool ordered, bool active) = win 0x3fc9d0, imac 0xc2690, m1 0xade10;
     void stopPlayback() = win inline, imac 0xc5340, m1 0xb04bc;
-    void stopTriggersInGroup(int id, float delay) = win 0x3fc610, imac 0xc3710, m1 0xaeb28;
+    void stopTriggersInGroup(int id, float delay) = win 0x3fc610, imac 0xc3710, m1 0xaeb28, ios 0x4030cc;
     void timeObjectChanged() = win inline, imac 0xc3e00, m1 0xaf0f8;
     void toggleBackground(bool visible) = win inline, imac 0xc2050, m1 0xad8e8, ios inline;
     TodoReturn toggleDeathLabels();
@@ -15477,7 +15477,7 @@ class LevelEditorLayer : GJBaseGameLayer, LevelSettingsDelegate {
     void updatePreviewAnim() = win 0x400e80, imac 0xc8240, m1 0xb2f70;
     void updatePreviewParticle(ParticleGameObject* object) = win 0x4011a0, imac 0xbcc70, m1 0xa8eb0;
     void updatePreviewParticles() = win 0x401090, imac 0xc1f30, m1 0xad7bc;
-    void updateToggledGroups() = imac 0xc3250, m1 0xae674;
+    void updateToggledGroups() = win inline, imac 0xc3250, m1 0xae674;
     bool validGroup(GameObject* object, bool checkLockedLayers) = win 0x3f4350, imac 0xb0220, m1 0x9e4e0, ios 0x3fa5c8;
     void waitForAutoSave() = win 0x409d30, ios 0x3f6534;
 
@@ -15762,9 +15762,9 @@ class LevelLeaderboard : FLAlertLayer, LeaderboardManagerDelegate, FLAlertLayerP
     void loadScores() = win 0x429d00, imac 0x3c8550, m1 0x34c7bc, ios 0x2ed778;
     void onChangeMode(cocos2d::CCObject* sender) = win 0x42a290, imac 0x3c82c0, m1 0x34c514;
     void onChangeType(cocos2d::CCObject* sender) = win 0x42a110, imac 0x3c84f0, m1 0x34c748;
-    void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x3c83e0, m1 0x34c63c;
+    void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x3c83e0, m1 0x34c63c, ios 0x2ed5f8;
     void onDeleteLocalScores(cocos2d::CCObject* sender) = win 0x429870, imac 0x3c8310, m1 0x34c564;
-    void onUpdate(cocos2d::CCObject* sender) = win 0x42a400, imac 0x3c8410, m1 0x34c678;
+    void onUpdate(cocos2d::CCObject* sender) = win 0x42a400, imac 0x3c8410, m1 0x34c678, ios 0x2ed634;
     void reloadLeaderboard(LevelLeaderboardType type, LevelLeaderboardMode mode) = win 0x42a010, imac 0x3c8d20, m1 0x34cf94;
     void setupLeaderboard(cocos2d::CCArray* scores) = win 0x42a960, imac 0x3c8750, m1 0x34c9c4, ios 0x2ed8e8;
 
@@ -16438,7 +16438,7 @@ class LikeItemLayer : FLAlertLayer {
     void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x6cff20, m1 0x5e725c;
     void onDislike(cocos2d::CCObject* sender) = win 0x468df0, imac 0x6cffd0, m1 0x5e7310;
     void onLike(cocos2d::CCObject* sender) = win 0x468de0, imac 0x6cff50, m1 0x5e7298;
-    void triggerLike(bool isLiked) = win 0x468e00, imac 0x6d0050, m1 0x5e7388;
+    void triggerLike(bool isLiked) = win 0x468e00, imac 0x6d0050, m1 0x5e7388, ios 0x2ea1d8;
 
     LikeItemType m_itemType;
     int m_itemID;
@@ -17051,7 +17051,7 @@ class MoreSearchLayer : FLAlertLayer {
     void audioNext(cocos2d::CCObject* sender) = win 0x43f970, imac 0x70b950, m1 0x61c6cc, ios 0x5f580;
     void audioPrevious(cocos2d::CCObject* sender) = win 0x43fab0, imac 0x70b8e0, m1 0x61c658, ios 0x5f53c;
     CCMenuItemToggler* createToggleButton(std::string label, cocos2d::SEL_MenuHandler callback, bool toggled, cocos2d::CCMenu* menu, cocos2d::CCPoint position) = win 0x4404e0;
-    void onClose(cocos2d::CCObject* sender) = win 0x440750, imac 0x70b130, m1 0x61be5c;
+    void onClose(cocos2d::CCObject* sender) = win 0x440750, imac 0x70b130, m1 0x61be5c, ios 0x5ed48;
     void onCoins(cocos2d::CCObject* sender) = win 0x43ed00, imac 0x70b4f0, m1 0x61c278;
     void onCompleted(cocos2d::CCObject* sender) = win 0x43dae0;
     void onEpic(cocos2d::CCObject* sender) = win 0x43df70, imac 0x70b6d0, m1 0x61c448;
@@ -19766,36 +19766,36 @@ class ProfilePage : FLAlertLayer, FLAlertLayerProtocol, LevelCommentDelegate, Co
     bool isOnWatchlist(int id) = win inline, imac 0x89e9c0, m1 0x791d1c, ios inline;
     void loadPage(int page) = win 0x559f40, imac 0x8a68f0, m1 0x7992dc, ios 0x2309f4;
     void loadPageFromUserInfo(GJUserScore* score) = win 0x552b60, imac 0x89f240, m1 0x79252c, ios 0x22b210;
-    void onAdminPanel(cocos2d::CCObject* sender) = win 0x557880, imac 0x8a2bd0, m1 0x79585c;
-    void onBlockUser(cocos2d::CCObject* sender) = win 0x5573e0, imac 0x8a28c0, m1 0x795538;
+    void onAdminPanel(cocos2d::CCObject* sender) = win 0x557880, imac 0x8a2bd0, m1 0x79585c, ios 0x22e080;
+    void onBlockUser(cocos2d::CCObject* sender) = win 0x5573e0, imac 0x8a28c0, m1 0x795538, ios 0x22de90;
     void onClose(cocos2d::CCObject* sender) = win 0x558f40, imac 0x89e9d0, m1 0x791d24, ios 0x22aa94;
-    void onComment(cocos2d::CCObject* sender) = win 0x556c60, imac 0x8a4650, m1 0x797110;
-    void onCommentHistory(cocos2d::CCObject* sender) = win 0x556ad0, imac 0x8a3420, m1 0x796078;
-    void onCopyName(cocos2d::CCObject* sender) = win 0x556070, imac 0x8a3df0, m1 0x7968fc;
-    void onFollow(cocos2d::CCObject* sender) = win 0x557a60, imac 0x89ec50, m1 0x791f94;
+    void onComment(cocos2d::CCObject* sender) = win 0x556c60, imac 0x8a4650, m1 0x797110, ios 0x22f330;
+    void onCommentHistory(cocos2d::CCObject* sender) = win 0x556ad0, imac 0x8a3420, m1 0x796078, ios 0x22e794;
+    void onCopyName(cocos2d::CCObject* sender) = win 0x556070, imac 0x8a3df0, m1 0x7968fc, ios 0x22ede8;
+    void onFollow(cocos2d::CCObject* sender) = win 0x557a60, imac 0x89ec50, m1 0x791f94, ios 0x22ad00;
     void onFriend(cocos2d::CCObject* sender) = win 0x556e40, imac 0x8a2290, m1 0x794f60, ios 0x22da38;
     void onFriends(cocos2d::CCObject* sender) = win 0x559840, imac 0x8a4480, m1 0x796f50, ios 0x22f2a8;
-    void onIconInfo(cocos2d::CCObject* sender) = win 0x555ce0, imac 0x8a3300, m1 0x795f38;
-    void onInfo(cocos2d::CCObject* sender) = win 0x5562a0, imac 0x8a35b0, m1 0x796210;
+    void onIconInfo(cocos2d::CCObject* sender) = win 0x555ce0, imac 0x8a3300, m1 0x795f38, ios 0x22e664;
+    void onInfo(cocos2d::CCObject* sender) = win 0x5562a0, imac 0x8a35b0, m1 0x796210, ios 0x22e8b0;
     void onMessages(cocos2d::CCObject* sender) = win 0x559810, imac 0x8a43f0, m1 0x796ec8, ios 0x22f288;
-    void onModInfo(cocos2d::CCObject* sender) = win 0x556750, imac 0x8a3460, m1 0x7960b4;
-    void onModNotes(cocos2d::CCObject* sender) = win 0x557970;
-    void onMyLevels(cocos2d::CCObject* sender) = win 0x556820, imac 0x8a4030, m1 0x796b3c;
-    void onMyLists(cocos2d::CCObject* sender) = win 0x5569a0, imac 0x8a4210, m1 0x796d08;
-    void onMyStuff(cocos2d::CCObject* sender) = win 0x559560;
-    void onNextPage(cocos2d::CCObject* sender) = win 0x55a6d0, imac 0x8a5750, m1 0x798164;
-    void onNotifications(cocos2d::CCObject* sender) = win 0x559a90, imac 0x8a45a0, m1 0x797068;
-    void onPrevPage(cocos2d::CCObject* sender) = win 0x55a6e0, imac 0x8a5730, m1 0x798158;
-    void onReportUser(cocos2d::CCObject* sender) = win 0x557840, imac 0x8a2ba0, m1 0x795828;
+    void onModInfo(cocos2d::CCObject* sender) = win 0x556750, imac 0x8a3460, m1 0x7960b4, ios 0x22e7d0;
+    void onModNotes(cocos2d::CCObject* sender) = win 0x557970, imac 0x8a2cb0, m1 0x795934, ios 0x22e148;
+    void onMyLevels(cocos2d::CCObject* sender) = win 0x556820, imac 0x8a4030, m1 0x796b3c, ios 0x22efe8;
+    void onMyLists(cocos2d::CCObject* sender) = win 0x5569a0, imac 0x8a4210, m1 0x796d08, ios 0x22f12c;
+    void onMyStuff(cocos2d::CCObject* sender) = win 0x559560, imac 0x8a33f0, m1 0x796048, ios 0x22e764;
+    void onNextPage(cocos2d::CCObject* sender) = win 0x55a6d0, imac 0x8a5750, m1 0x798164, ios 0x22feb8;
+    void onNotifications(cocos2d::CCObject* sender) = win 0x559a90, imac 0x8a45a0, m1 0x797068, ios 0x22f2f0;
+    void onPrevPage(cocos2d::CCObject* sender) = win 0x55a6e0, imac 0x8a5730, m1 0x798158, ios 0x22feac;
+    void onReportUser(cocos2d::CCObject* sender) = win 0x557840, imac 0x8a2ba0, m1 0x795828, ios 0x22e04c;
     void onRequests(cocos2d::CCObject* sender) = win 0x559870, imac 0x8a4510, m1 0x796fdc, ios 0x22f2cc;
-    void onSendMessage(cocos2d::CCObject* sender) = win 0x556b10, imac 0x8a21c0, m1 0x794e80;
+    void onSendMessage(cocos2d::CCObject* sender) = win 0x556b10, imac 0x8a21c0, m1 0x794e80, ios 0x22d964;
     void onSettings(cocos2d::CCObject* sender) = win 0x559690, imac 0x8a4630, m1 0x7970f0, ios 0x22f310;
-    void onSocialPage(cocos2d::CCObject* sender) = win 0x5594e0, imac 0x8a33f0, m1 0x796048;
+    void onSocialPage(cocos2d::CCObject* sender) = win 0x5594e0, imac 0x8a3350, m1 0x795f8c, ios 0x22e6b8;
     void onStatInfo(cocos2d::CCObject* sender) = win 0x555d50, imac 0x8a2db0, m1 0x795a4c, ios 0x22e260;
-    void onUnblockUser(cocos2d::CCObject* sender) = win 0x557650, imac 0x8a2660, m1 0x7952c4;
-    void onUpdate(cocos2d::CCObject* sender) = win 0x551c60, imac 0x89edc0, m1 0x792100;
+    void onUnblockUser(cocos2d::CCObject* sender) = win 0x557650, imac 0x8a2660, m1 0x7952c4, ios 0x22dd24;
+    void onUpdate(cocos2d::CCObject* sender) = win 0x551c60, imac 0x89edc0, m1 0x792100, ios 0x22adf4;
     void setupAccountButtons() = win 0x5523c0, imac 0x8a1c20, m1 0x794914, ios 0x22d424;
-    void setupComments() = win 0x558640, imac 0x89ea50, m1 0x791d9c;
+    void setupComments() = win 0x558640, imac 0x89ea50, m1 0x791d9c, ios 0x22ab0c;
     void setupCommentsBrowser(cocos2d::CCArray* comments) = win 0x55a240, imac 0x89f0c0, m1 0x7923b0, ios 0x22b0a0;
     void toggleMainPageVisibility(bool visible) = win inline, imac 0x8a60f0, m1 0x798ac0, ios inline;
     TodoReturn unblockUser();
@@ -19991,13 +19991,13 @@ class RateStarsLayer : FLAlertLayer, UploadPopupDelegate, UploadActionDelegate {
     virtual void uploadActionFailed(int id, int response) = win 0x55f180, imac 0x277d10, m1 0x21dd5c, ios 0x89360;
     virtual void onClosePopup(UploadActionPopup* popup) = win 0x55f240, imac 0x277e80, m1 0x21debc, ios 0x893f4;
 
-    CCMenuItemSpriteExtra* getStarsButton(int stars, cocos2d::SEL_MenuHandler selector, cocos2d::CCMenu* menu, float scale) = win inline, ios inline;
+    CCMenuItemSpriteExtra* getStarsButton(int stars, cocos2d::SEL_MenuHandler selector, cocos2d::CCMenu* menu, float scale) = win inline, imac 0x2777f0, m1 0x21d7dc, ios inline;
     bool init(int levelID, bool platformer, bool moderator) = win 0x55e4e0, imac 0x276dc0, m1 0x21ce04, ios 0x88978;
-    void onClose(cocos2d::CCObject* sender) = win 0x55f2c0, imac 0x277a40, m1 0x21da30;
-    void onFeature(cocos2d::CCObject* sender) = win 0x55ecc0, imac 0x277a10, m1 0x21da18;
-    void onRate(cocos2d::CCObject* sender) = win 0x55eef0, imac 0x277a90, m1 0x21da8c;
+    void onClose(cocos2d::CCObject* sender) = win 0x55f2c0, imac 0x277a40, m1 0x21da30, ios 0x89150;
+    void onFeature(cocos2d::CCObject* sender) = win 0x55ecc0, imac 0x277a10, m1 0x21da18, ios 0x89138;
+    void onRate(cocos2d::CCObject* sender) = win 0x55eef0, imac 0x277a90, m1 0x21da8c, ios 0x891ac;
     void onToggleCoins(cocos2d::CCObject* sender) = win inline, imac 0x277bd0, m1 0x21dbc4, ios inline;
-    void selectRating(cocos2d::CCObject* sender) = win 0x55ecf0;
+    void selectRating(cocos2d::CCObject* sender) = win 0x55ecf0, imac 0x2778c0, m1 0x21d8a4, ios 0x88fd4;
 
     bool m_uploadFinished;
     bool m_moderator;
@@ -21207,7 +21207,7 @@ class SetColorIDPopup : SetIDPopup, GJSpecialColorSelectDelegate {
 class SetFolderPopup : SetIDPopup, SetTextPopupDelegate {
     virtual ~SetFolderPopup() = win 0x399ac0, ios 0x37bf84, imac 0x2999e0, m1 0x23d298;
 
-    static SetFolderPopup* create(int value, bool isCreated, std::string title) = win 0x3a6670, imac 0x299c80, m1 0x23d468;
+    static SetFolderPopup* create(int value, bool isCreated, std::string title) = win 0x3a6670, imac 0x299c80, m1 0x23d468, ios 0x37bfbc;
 
     virtual void valueChanged() = win 0x3a6a40, imac 0x29a1e0, m1 0x23d9f0, ios 0x37c4b8;
     virtual void setTextPopupClosed(SetTextPopup* popup, std::string text) = win 0x3a6dc0, imac 0x29a5c0, m1 0x23dde8, ios 0x37c7b4;
@@ -21241,7 +21241,7 @@ class SetGroupIDLayer : FLAlertLayer, ConfigureValuePopupDelegate {
     void determineStartValues() = win 0x5915c0, imac 0x2ffd90, m1 0x29412c;
     bool init(GameObject* obj, cocos2d::CCArray* objs) = win 0x58e630, imac 0x2fcf00, m1 0x2914d4, ios 0x3e894;
     void onAddGroup(cocos2d::CCObject* sender) = win 0x593190, imac 0x2ffbc0, m1 0x293f88;
-    void onAddGroupParent(cocos2d::CCObject* sender) = win 0x593310, imac 0x2ffbd0, m1 0x293f90;
+    void onAddGroupParent(cocos2d::CCObject* sender) = win 0x593310, imac 0x2ffbd0, m1 0x293f90, ios 0x40df8;
     void onAnim(cocos2d::CCObject* sender) = win 0x591ca0, imac 0x301330, m1 0x29552c, ios 0x41e30;
     void onArrow(int tag, int increment) = win 0x591290, imac 0x301480, m1 0x29567c, ios 0x41f80;
     void onArrowLeft(cocos2d::CCObject* sender) = win 0x591230, imac 0x301420, m1 0x29560c, ios 0x41f10;
@@ -23990,14 +23990,14 @@ class ShareCommentLayer : FLAlertLayer, UploadActionDelegate, UploadPopupDelegat
 
     bool init(std::string title, int charLimit, CommentType type, int ID, std::string desc) = win 0x62de70, imac 0x6b1260, m1 0x5cae68, ios 0x26c62c;
     TodoReturn lockInput(std::string const&);
-    void onClear(cocos2d::CCObject* sender) = win 0x62f300, imac 0x6b2930, m1 0x5cc304;
-    void onClose(cocos2d::CCObject* sender) = win 0x62fa20, imac 0x6b29d0, m1 0x5cc3bc;
-    void onEmotes(cocos2d::CCObject* sender) = win 0x62ff20, imac 0x6b3070, m1 0x5cc9a0;
-    void onPercent(cocos2d::CCObject* sender) = win 0x62f370, imac 0x6b27a0, m1 0x5cc168;
+    void onClear(cocos2d::CCObject* sender) = win 0x62f300, imac 0x6b2930, m1 0x5cc304, ios 0x26d6ac;
+    void onClose(cocos2d::CCObject* sender) = win 0x62fa20, imac 0x6b29d0, m1 0x5cc3bc, ios 0x26d768;
+    void onEmotes(cocos2d::CCObject* sender) = win 0x62ff20, imac 0x6b3070, m1 0x5cc9a0, ios 0x26dcf0;
+    void onPercent(cocos2d::CCObject* sender) = win 0x62f370, imac 0x6b27a0, m1 0x5cc168, ios 0x26d5dc;
     void onShare(cocos2d::CCObject* sender) = win 0x62f470, imac 0x6b2a30, m1 0x5cc428, ios 0x26d7d4;
-    void updateCharCountLabel() = win 0x62fde0, imac 0x6b36f0, m1 0x5cd038;
+    void updateCharCountLabel() = win 0x62fde0, imac 0x6b36f0, m1 0x5cd038, ios 0x26e0a0;
     void updateDescText(std::string desc) = win 0x62fd70, imac 0x6b30e0, m1 0x5cc9f4, ios inline;
-    void updatePercentLabel() = win 0x62f390, imac 0x6b2870, m1 0x5cc238;
+    void updatePercentLabel() = win 0x62f390, imac 0x6b2870, m1 0x5cc238, ios 0x26d5ec;
 
     int m_charLimit;
     int m_itemID;
